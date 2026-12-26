@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Solstice Archipelago — Wind-Skiff &amp; Beacon Odyssey</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Diegetic Nautical HUD -->
+  <div id="hud-layer">
+    <!-- Top Center Compass Bar -->
+    <div id="compass-wrap">
+      <canvas id="compass-canvas" width="460" height="44"></canvas>
+    </div>
+
+    <!-- Top Left Quest Card -->
+    <section id="quest-card" aria-label="Active objective">
+      <div class="brand-row">
+        <span class="sun-sigil"></span>
+        <span class="brand-title">SOLSTICE ARCHIPELAGO</span>
+      </div>
+      <div id="quest-progress" class="quest-progress">0 / 4 SUN BEACONS</div>
+      <div id="quest-target" class="quest-target">Great Solar Lighthouse</div>
+      <div id="quest-meta" class="quest-meta">
+        <span id="quest-dist">128 m</span>
+        <span class="dot">·</span>
+        <span id="quest-route">West Causeway</span>
+        <span class="dot">·</span>
+        <span id="landmark-count">1 / 5 Landmarks</span>
+      </div>
+    </section>
+
+    <!-- Top Right Live Minimap -->
+    <div id="minimap-wrap" title="Click or press M for World Map">
+      <canvas id="minimap-canvas" width="166" height="166"></canvas>
+      <div class="minimap-label">M · CHART</div>
+    </div>
+
+    <!-- Contextual Interact Prompt -->
+    <div id="interact-prompt" class="hidden">
+      <span class="key-badge">E</span>
+      <span id="interact-text">Board Solar Wind-Skiff</span>
+    </div>
+
+    <!-- Discovery / Beacon Banner -->
+    <div id="discovery-banner" class="hidden">
+      <div class="banner-eyebrow" id="banner-eyebrow">BEACON RESTORED</div>
+      <div class="banner-title" id="banner-title">Great Solar Lighthouse</div>
+      <div class="banner-sub" id="banner-sub">1 / 4 Sun Beacons Lit · Skyward Beam Active</div>
+    </div>
+
+    <!-- Bottom Left Controls & Mode Chip -->
+    <div id="bottom-left">
+      <div id="mode-chip">
+        <span id="mode-icon" class="mode-dot foot"></span>
+        <span id="mode-label">ON FOOT</span>
+        <span class="chip-sep">|</span>
+        <span id="speed-readout">0 kt</span>
+      </div>
+      <div id="controls-strip">
+        <span><kbd>WASD</kbd> Move</span>
+        <span><kbd>Mouse</kbd> Look</span>
+        <span><kbd>E</kbd> Skiff / Beacon</span>
+        <span><kbd>Space</kbd> Jump / Boost</span>
+        <span><kbd>M</kbd> Map</span>
+        <span><kbd>Tab</kbd> Route</span>
+      </div>
+    </div>
+
+    <!-- Bottom Right Wind Boost Gauge (shown/brightened on skiff) -->
+    <div id="boost-card" class="hidden">
+      <div class="boost-top">
+        <span>SOLAR WIND</span>
+        <span id="boost-pct">100%</span>
+      </div>
+      <div class="boost-track"><div id="boost-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Full Cartographic World Map Overlay (M) -->
+  <div id="world-map-overlay" class="hidden" role="dialog" aria-label="Archipelago Chart">
+    <div class="chart-frame">
+      <div class="chart-main">
+        <div class="chart-header">
+          <div>
+            <h2>ARCHIPELAGO OF SOLSTICE</h2>
+            <p>Click anywhere on the sea chart to pin a custom navigation waypoint</p>
+          </div>
+          <button id="close-map-btn" type="button">Close <kbd>M</kbd></button>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="worldmap-canvas" width="840" height="580"></canvas>
+        </div>
+      </div>
+      <aside class="chart-sidebar">
+        <div class="side-block">
+          <h3>EXPEDITION LOG</h3>
+          <div id="map-stats" class="map-stats"></div>
+        </div>
+        <div class="side-block">
+          <h3>SELECT ROUTE</h3>
+          <div id="map-route-list" class="map-route-list"></div>
+        </div>
+        <div class="side-block legend-block">
+          <h3>CHART LEGEND</h3>
+          <ul class="chart-legend">
+            <li><span class="lg-dot lg-player"></span>Explorer</li>
+            <li><span class="lg-dot lg-skiff"></span>Solar Wind-Skiff</li>
+            <li><span class="lg-dot lg-beacon"></span>Sun Beacon (Active / Lit)</li>
+            <li><span class="lg-dot lg-landmark"></span>Horizon Landmark</li>
+            <li><span class="lg-line lg-route"></span>Plotted Course</li>
+            <li><span class="lg-dot lg-pin"></span>Custom Waypoint Pin</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Clean Non-Blocking Title Overlay (dismissed on click/key or ?shot=) -->
+  <div id="title-overlay">
+    <div class="title-card">
+      <div class="title-eyebrow">OPEN-WORLD VOYAGE</div>
+      <h1>SOLSTICE<br />ARCHIPELAGO</h1>
+      <p>Cross sunlit limestone causeways and turquoise straits on foot or aboard your amphibious Solar Wind-Skiff to restore 4 ancient Sun Beacons.</p>
+      <button id="play-btn" type="button">SET SAIL</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
