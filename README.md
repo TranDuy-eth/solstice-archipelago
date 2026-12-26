@@ -1,6 +1,10 @@
 # Solstice Archipelago — Wind-Skiff & Beacon Odyssey
 
-An original 3D open-world exploration game set across a golden-hour volcanic archipelago. Cross sunlit limestone causeways, terraced hills, and turquoise straits on foot or aboard your amphibious **Solar Wind-Skiff** to restore 4 dormant Sun Beacons and uncover all 5 horizon landmarks.
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/TranDuy-eth/solstice-archipelago/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/TranDuy-eth/solstice-archipelago/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+
+An original 3D open-world exploration game set across a golden-hour volcanic archipelago, built for [make.fun](https://make.fun/bounty/best-open-world-game-20261224-0000). Cross sunlit limestone causeways, terraced hills, and turquoise straits on foot or aboard your amphibious **Solar Wind-Skiff** to restore 4 dormant Sun Beacons and uncover all 5 horizon landmarks.
 
 ## Features
 - **Continuous Sculpted Archipelago (`terrain.js`)**: Five distinct islands linked by winding stone causeways, custom shallow-water GLSL turquoise sea with foam rings, golden-hour atmospheric sky dome, procedural Canvas2D textures, cypress groves, and coastal cliffs.
